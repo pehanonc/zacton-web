@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Orientačný bezpečnostný test webu a e-shopu | Zacton</title>
 <link rel="icon" href="/favicon.ico">
-  <meta name="description" content="Bezplatná orientačná pomôcka pre majiteľov webov a e-shopov. Overte si SSL, HTTP hlavičky, DMARC a citlivé súbory za 10 minút.">
+<meta name="description" content="Bezplatná orientačná pomôcka pre majiteľov webov a e-shopov. Overte si SSL, HTTP hlavičky, DNSSEC, SPF, DMARC a citlivé súbory za 10 minút.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zacton.com/test.html">
 <meta property="og:title" content="Orientačný bezpečnostný test webu a e-shopu | Zacton">
-<meta property="og:description" content="Bezplatná orientačná pomôcka pre majiteľov webov a e-shopov. Overte si SSL, HTTP hlavičky, DMARC a citlivé súbory za 10 minút.">
+<meta property="og:description" content="Bezplatná orientačná pomôcka pre majiteľov webov a e-shopov. Overte si SSL, HTTP hlavičky, DNSSEC, SPF, DMARC a citlivé súbory za 10 minút.">
 <meta property="og:image" content="https://zacton.com/og-image.jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -314,6 +314,35 @@
     color: #0f172a;
     font-weight: 600;
   }
+  .cta-bridge {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .cta-bridge-text {
+    font-size: 0.92rem;
+    color: #1e3a8a;
+    flex: 1;
+    min-width: 240px;
+  }
+  .cta-bridge-btn {
+    background: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cta-bridge-btn:hover { background: var(--accent-hover); }
   .legal-box {
     background: var(--info-bg);
     border: 1px solid var(--border);
@@ -370,7 +399,7 @@
     <strong>Dôležité právne upozornenie a vylúčenie zodpovednosti:</strong>
     <ul>
       <li><strong>Len orientačná pomôcka:</strong> Tento test slúži výhradne na základnú orientáciu. Nenahrádza profesionálny penetračný test, bezpečnostný audit ani právne či technické poradenstvo.</li>
-      <li><strong>Externé nástroje tretích strán:</strong> Online kontroly v kroku 1 prebiehajú priamo na externých, bezplatných základných verziách nástrojov tretích strán (MDN, SecurityHeaders, Qualys SSL Labs, MXToolbox). Zacton tieto služby neprevádzkuje a neovplyvňuje ich dostupnosť ani výsledky.</li>
+      <li><strong>Externé nástroje tretích strán:</strong> Online kontroly v kroku 1 prebiehajú priamo na externých, bezplatných základných verziách nástrojov tretích strán (MDN, SecurityHeaders, Qualys SSL Labs, Verisign, MXToolbox). Zacton tieto služby neprevádzkuje a neovplyvňuje ich dostupnosť ani výsledky.</li>
       <li><strong>Plná zodpovednosť používateľa:</strong> Testy spúšťajte <strong>výhradne na vlastnej doméne</strong>, ku ktorej máte oprávnenie. Za spustenie testov, interpretáciu výsledkov a akékoľvek následné zásahy do webu či DNS si každý používateľ zodpovedá sám.</li>
     </ul>
   </div>
@@ -417,18 +446,34 @@
 
       <div class="tool-card">
         <div>
-          <h4>D) MXToolbox (Ochrana e-mailov)</h4>
-          <p>Externý nástroj. Overí DMARC záznam domény, ktorý pomáha chrániť doručiteľnosť e-mailov a brániť ich zneužitiu.</p>
+          <h4>D) Verisign DNSSEC Debugger</h4>
+          <p>Externý nástroj. Overí, či je doména kryptograficky podpísaná (DNSSEC + DS záznam u registrátora) proti podvrhnutiu DNS.</p>
         </div>
-        <a class="tool-link" id="link-mx" href="https://mxtoolbox.com/SuperTool.aspx?action=dmarc%3avasa-domena.sk&run=toolpage" target="_blank" rel="noopener noreferrer">Otvoriť MXToolbox</a>
+        <a class="tool-link" id="link-dnssec" href="https://dnssec-debugger.verisignlabs.com/vasa-domena.sk" target="_blank" rel="noopener noreferrer">Otvoriť DNSSEC test</a>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <h4>E) MXToolbox – DMARC</h4>
+          <p>Externý nástroj. Overí DMARC záznam domény, ktorý bráni zneužitiu vašej domény na rozosielanie falošných e-mailov.</p>
+        </div>
+        <a class="tool-link" id="link-dmarc" href="https://mxtoolbox.com/SuperTool.aspx?action=dmarc%3avasa-domena.sk&run=toolpage" target="_blank" rel="noopener noreferrer">Skontrolovať DMARC</a>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <h4>F) MXToolbox – SPF</h4>
+          <p>Externý nástroj. Overí SPF záznam, ktorý určuje, ktoré servery smú odosielať e-maily v mene vášho e-shopu.</p>
+        </div>
+        <a class="tool-link" id="link-spf" href="https://mxtoolbox.com/SuperTool.aspx?action=spf%3avasa-domena.sk&run=toolpage" target="_blank" rel="noopener noreferrer">Skontrolovať SPF</a>
       </div>
     </div>
   </div>
 
   <!-- UROVEN 2 -->
   <div class="section-box">
-    <h2>2. Lokálny orientačný test citlivých súborov (1 minúta)</h2>
-    <p>Tento pasívny príkaz spúšťate priamo zo svojho počítača. Overí, či na doméne nie sú verejne dostupné bežné zabudnuté súbory (napr. <code>.env</code> alebo zálohy).</p>
+    <h2>2. Lokálny orientačný test hlavičiek, DNS a citlivých súborov (1 minúta)</h2>
+    <p>Tento pasívny príkaz spúšťate priamo zo svojho počítača. Overí bezpečnostné hlavičky, prítomnosť DNSSEC/SPF/DMARC a či na doméne nie sú verejne dostupné zabudnuté súbory (napr. <code>.env</code> alebo zálohy).</p>
     <p>Vyberte si operačný systém, kliknite na <strong>Kopírovať</strong>, otvorte príkazový riadok (vo Windows <em>PowerShell</em>, na Macu <em>Terminal</em>), vložte kód a stlačte Enter:</p>
 
     <div class="tabs">
@@ -452,9 +497,10 @@
 
     <h3>Ako orientačne čítať výstup</h3>
     <ul>
-      <li><strong>HTTP 401, 403, 404 alebo ERR:</strong> Súbor neexistuje alebo je prístup blokovaný (očakávaný stav).</li>
-      <li><strong>HTTP 200 s typom <code>text/html</code>:</strong> Zvyčajne ide o bežnú chybovú/presmerovaciu stránku webu (tzv. mäkká 404).</li>
-      <li><strong>HTTP 200 s typom <code>text/plain</code>, <code>application/octet-stream</code>, <code>application/zip</code> alebo <code>application/json</code> pri súboroch <code>/.env</code>, <code>/.git/config</code>, <code>/backup.zip</code>:</strong> Signál, že súbor môže byť verejne stiahnuteľný – okamžite to overte so správcom hostingu.</li>
+      <li><strong>DNSSEC (DS), SPF, DMARC:</strong> Pri správne nastavenej doméne skript vypíše aktívne záznamy. Chýbajúci DS záznam znamená neaktívny DNSSEC.</li>
+      <li><strong>Súbory – HTTP 401, 403, 404 alebo ERR:</strong> Súbor neexistuje alebo je prístup blokovaný (očakávaný stav).</li>
+      <li><strong>Súbory – HTTP 200 s typom <code>text/html</code>:</strong> Zvyčajne ide o bežnú chybovú/presmerovaciu stránku webu (tzv. mäkká 404).</li>
+      <li><strong>Súbory – HTTP 200 s typom <code>text/plain</code>, <code>application/octet-stream</code>, <code>application/zip</code> alebo <code>application/json</code> pri súboroch <code>/.env</code>, <code>/.git/config</code>, <code>/backup.zip</code>:</strong> Signál, že súbor môže byť verejne stiahnuteľný – okamžite to overte so správcom hostingu.</li>
     </ul>
   </div>
 
@@ -509,6 +555,11 @@
           <td><strong>Webhosting</strong> alebo podpora e-shopovej platformy.</td>
         </tr>
         <tr>
+          <td>Chýbajúci DNSSEC (nepodpísaná doména / chýba DS záznam)</td>
+          <td>Vyššie riziko podvrhnutia DNS odpovede a presmerovania návštevníkov na falošnú kópiu webu.</td>
+          <td><strong>Správca DNS</strong> (zapnutie DNSSEC, napr. v Cloudflare) a <strong>registrátor domény</strong> (vloženie DS záznamu).</td>
+        </tr>
+        <tr>
           <td>Chýbajúce bezpečnostné hlavičky (známka D, E, F v MDN / SecurityHeaders)</td>
           <td>Nižšia úroveň ochrany prehliadača pred podvrhnutým kódom.</td>
           <td><strong>Tvorca webu / programátor</strong> (server, <code>.htaccess</code>, Cloudflare). Pri prenajatých platformách (napr. Webnode, Shoptet) to spravuje platforma.</td>
@@ -525,6 +576,15 @@
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <!-- PREPOJENIE NA ZACTON -->
+  <div class="cta-bridge">
+    <div class="cta-bridge-text">
+      <strong>Chcete preveriť aj výkonnosť e-shopu, meranie v GA4, Google Ads alebo technické SEO?</strong><br>
+      Pozrite si technickú diagnostiku bez agentúrnej vaty na zacton.com.
+    </div>
+    <a class="cta-bridge-btn" href="https://zacton.com/sk/" target="_blank" rel="noopener noreferrer">Zobraziť diagnostiku Zacton</a>
   </div>
 
   <!-- OCHRANA SUKROMIA A EU -->
@@ -554,8 +614,9 @@ function sanitizeDomain(raw) {
   return d || "vasa-domena.sk";
 }
 
-function buildPowerShellScript(domain) {
+function buildPowerShellScript(domain, rootDomain) {
   return `$domain = "https://${domain}"
+$rootDomain = "${rootDomain}"
 Write-Host "=== 1. Kontrola presmerovania a hlaviciek pre $domain ===" -ForegroundColor Cyan
 try {
   $resp = Invoke-WebRequest -Uri $domain -Method Head -MaximumRedirection 5 -UseBasicParsing
@@ -564,7 +625,21 @@ try {
   }
 } catch { Write-Host "Chyba spojenia: $($_.Exception.Message)" -ForegroundColor Red }
 
-Write-Host "\`n=== 2. Kontrola citlivych a zabudnutych suborov ===" -ForegroundColor Cyan
+Write-Host "\`n=== 2. Kontrola DNSSEC, SPF a DMARC pre $rootDomain ===" -ForegroundColor Cyan
+try {
+  $ds = Resolve-DnsName -Name $rootDomain -Type DS -ErrorAction Stop
+  Write-Host "DNSSEC (DS) : AKTIVNY ($($ds.Count) zaznam/y)" -ForegroundColor Green
+} catch { Write-Host "DNSSEC (DS) : NENAJDENY" -ForegroundColor Yellow }
+try {
+  $spf = (Resolve-DnsName -Name $rootDomain -Type TXT -ErrorAction Stop | Select-Object -ExpandProperty Strings) -match "^v=spf1"
+  if ($spf) { Write-Host "SPF : $spf" -ForegroundColor Green } else { Write-Host "SPF : CHYBA" -ForegroundColor Yellow }
+} catch { Write-Host "SPF : Nepodarilo sa overit" -ForegroundColor Yellow }
+try {
+  $dmarc = (Resolve-DnsName -Name "_dmarc.$rootDomain" -Type TXT -ErrorAction Stop | Select-Object -ExpandProperty Strings) -match "^v=DMARC1"
+  if ($dmarc) { Write-Host "DMARC : $dmarc" -ForegroundColor Green } else { Write-Host "DMARC : CHYBA" -ForegroundColor Yellow }
+} catch { Write-Host "DMARC : CHYBA alebo nenajdeny" -ForegroundColor Yellow }
+
+Write-Host "\`n=== 3. Kontrola citlivych a zabudnutych suborov ===" -ForegroundColor Cyan
 $paths = @("/.env","/.git/config","/backup.zip","/db.sql","/phpinfo.php","/wp-config.php.bak","/xmlrpc.php","/robots.txt")
 foreach ($p in $paths) {
   try {
@@ -578,12 +653,25 @@ foreach ($p in $paths) {
 }`;
 }
 
-function buildBashScript(domain) {
+function buildBashScript(domain, rootDomain) {
   return `TARGET="https://${domain}"
+ROOT_DOMAIN="${rootDomain}"
 printf "=== 1. Kontrola hlaviciek pre %s ===\\n" "$TARGET"
 curl -s -L -I "$TARGET" | grep -iE "strict-transport-security|content-security-policy|x-frame-options|x-content-type-options|server:|x-powered-by"
 
-printf "\\n=== 2. Kontrola citlivych a zabudnutych suborov ===\\n"
+printf "\\n=== 2. Kontrola DNSSEC, SPF a DMARC pre %s ===\\n" "$ROOT_DOMAIN"
+if command -v dig >/dev/null 2>&1; then
+  DS=$(dig +short DS "$ROOT_DOMAIN")
+  [ -n "$DS" ] && echo "DNSSEC (DS): AKTIVNY" || echo "DNSSEC (DS): NENAJDENY"
+  SPF=$(dig +short TXT "$ROOT_DOMAIN" | grep -i "v=spf1")
+  [ -n "$SPF" ] && echo "SPF: $SPF" || echo "SPF: CHYBA"
+  DMARC=$(dig +short TXT "_dmarc.$ROOT_DOMAIN" | grep -i "v=DMARC1")
+  [ -n "$DMARC" ] && echo "DMARC: $DMARC" || echo "DMARC: CHYBA"
+else
+  echo "Nastroj 'dig' nie je nainstalovany (preskakujem DNS kontrolu)."
+fi
+
+printf "\\n=== 3. Kontrola citlivych a zabudnutych suborov ===\\n"
 PATHS=("/.env" "/.git/config" "/backup.zip" "/db.sql" "/phpinfo.php" "/wp-config.php.bak" "/xmlrpc.php" "/robots.txt")
 for path in "${PATHS[@]}"; do
   RES=$(curl -s -o /dev/null -w "HTTP %{http_code} | Type: %{content_type} | Size: %{size_download}B" "$TARGET$path")
@@ -594,16 +682,19 @@ done`;
 function applyDomain() {
   const input = document.getElementById("domain-input");
   const domain = sanitizeDomain(input.value);
+  const rootDomain = domain.replace(/^www\./, "");
   input.value = domain;
 
   document.getElementById("domain-status").innerHTML = "Aktuálne nastavená doména: <strong>" + domain + "</strong>";
   document.getElementById("link-mdn").href = "https://developer.mozilla.org/en-US/observatory/analyze?host=" + encodeURIComponent(domain);
   document.getElementById("link-headers").href = "https://securityheaders.com/?q=" + encodeURIComponent("https://" + domain) + "&followRedirects=on";
   document.getElementById("link-ssl").href = "https://www.ssllabs.com/ssltest/analyze.html?d=" + encodeURIComponent(domain);
-  document.getElementById("link-mx").href = "https://mxtoolbox.com/SuperTool.aspx?action=" + encodeURIComponent("dmarc:" + domain) + "&run=toolpage";
+  document.getElementById("link-dnssec").href = "https://dnssec-debugger.verisignlabs.com/" + encodeURIComponent(rootDomain);
+  document.getElementById("link-dmarc").href = "https://mxtoolbox.com/SuperTool.aspx?action=" + encodeURIComponent("dmarc:" + rootDomain) + "&run=toolpage";
+  document.getElementById("link-spf").href = "https://mxtoolbox.com/SuperTool.aspx?action=" + encodeURIComponent("spf:" + rootDomain) + "&run=toolpage";
 
-  document.getElementById("code-ps").textContent = buildPowerShellScript(domain);
-  document.getElementById("code-bash").textContent = buildBashScript(domain);
+  document.getElementById("code-ps").textContent = buildPowerShellScript(domain, rootDomain);
+  document.getElementById("code-bash").textContent = buildBashScript(domain, rootDomain);
 }
 
 function switchTab(id, btn) {
