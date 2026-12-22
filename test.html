@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jednoduchý bezpečnostný test webu a e-shopu</title>
+<title>Orientačný bezpečnostný test webu a e-shopu | Zacton</title>
+<link rel="icon" href="/favicon.ico">
 <style>
   :root {
     --bg: #f8fafc;
@@ -16,9 +17,9 @@
     --warn-bg: #fef2f2;
     --warn-border: #ef4444;
     --warn-text: #991b1b;
-    --ok-bg: #f0fdf4;
-    --ok-border: #22c55e;
-    --ok-text: #166534;
+    --info-bg: #f8fafc;
+    --info-border: #64748b;
+    --info-text: #334155;
     --code-bg: #0f172a;
     --code-text: #f8fafc;
   }
@@ -40,12 +41,56 @@
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     border: 1px solid var(--border);
   }
-  h1 {
-    font-size: 1.75rem;
-    margin-top: 0;
-    color: #0f172a;
+  .top-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
     border-bottom: 2px solid var(--border);
-    padding-bottom: 0.75rem;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    text-decoration: none;
+    color: #0f172a;
+  }
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .brand-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .brand-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #1e40af;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+  h1 {
+    font-size: 1.7rem;
+    margin: 0 0 0.75rem 0;
+    color: #0f172a;
   }
   h2 {
     font-size: 1.28rem;
@@ -62,10 +107,17 @@
     background-color: var(--warn-bg);
     border-left: 4px solid var(--warn-border);
     color: var(--warn-text);
-    padding: 0.9rem 1.2rem;
+    padding: 1rem 1.25rem;
     border-radius: 6px;
     margin: 1.25rem 0;
-    font-size: 0.94rem;
+    font-size: 0.93rem;
+  }
+  .warning ul {
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.25rem;
+  }
+  .warning li {
+    margin-bottom: 0.35rem;
   }
   .domain-bar {
     background: #eff6ff;
@@ -252,22 +304,65 @@
     color: #0f172a;
     font-weight: 600;
   }
+  .legal-box {
+    background: var(--info-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--info-border);
+    color: var(--info-text);
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    margin-top: 1.5rem;
+    font-size: 0.87rem;
+  }
+  .legal-box h3 {
+    margin-top: 0;
+    font-size: 0.96rem;
+    color: #0f172a;
+  }
   footer {
-    margin-top: 2rem;
+    margin-top: 1.75rem;
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     font-size: 0.84rem;
     color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer a:hover {
+    text-decoration: underline;
   }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>Jednoduchý bezpečnostný test pre váš web alebo e-shop</h1>
-  <p>Tento návod je určený pre majiteľov webov a e-shopov (Shoptet, WordPress/WooCommerce, Webnode, R-Shop aj weby na mieru). Za 10 minút si overíte základnú bezpečnosť svojej domény bez toho, aby ste museli byť programátor.</p>
+  <!-- HLAVICKA S LOGOM ZACTON -->
+  <header class="top-brand">
+    <a class="brand-left" href="https://zacton.com/" target="_blank" rel="noopener noreferrer">
+      <img class="brand-logo" src="data:image/jpeg;base64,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" alt="Zacton logo">
+      <div>
+        <div class="brand-name">Zacton</div>
+        <div class="brand-sub">Technická diagnostika a audity e-shopov</div>
+      </div>
+    </a>
+    <span class="brand-badge">Pomôcka pre základnú orientáciu</span>
+  </header>
+
+  <h1>Orientačný bezpečnostný test pre váš web alebo e-shop</h1>
+  <p>Táto stránka slúži ako <strong>bezplatná pomôcka pre základnú orientáciu</strong> majiteľov webov a e-shopov (Shoptet, WordPress/WooCommerce, Webnode, R-Shop aj weby na mieru). Za pár minút si overíte základné verejne dostupné nastavenia svojej domény bez nutnosti inštalácie softvéru.</p>
 
   <div class="warning">
-    <strong>Právne upozornenie:</strong> Testy spúšťajte <strong>výhradne na vlastnej doméne</strong>, ku ktorej máte oprávnenie. Všetky nižšie uvedené kontroly sú pasívne a bezpečné – nepoškodia dáta ani nezastavia prevádzku e-shopu.
+    <strong>Dôležité právne upozornenie a vylúčenie zodpovednosti:</strong>
+    <ul>
+      <li><strong>Len orientačná pomôcka:</strong> Tento test slúži výhradne na základnú orientáciu. Nenahrádza profesionálny penetračný test, bezpečnostný audit ani právne či technické poradenstvo.</li>
+      <li><strong>Externé nástroje tretích strán:</strong> Online kontroly v kroku 1 prebiehajú priamo na externých, bezplatných základných verziách nástrojov tretích strán (MDN, SecurityHeaders, Qualys SSL Labs, MXToolbox). Zacton tieto služby neprevádzkuje a neovplyvňuje ich dostupnosť ani výsledky.</li>
+      <li><strong>Plná zodpovednosť používateľa:</strong> Testy spúšťajte <strong>výhradne na vlastnej doméne</strong>, ku ktorej máte oprávnenie. Za spustenie testov, interpretáciu výsledkov a akékoľvek následné zásahy do webu či DNS si každý používateľ zodpovedá sám.</li>
+    </ul>
   </div>
 
   <!-- ZADANIE DOMENY -->
@@ -282,49 +377,49 @@
 
   <!-- UROVEN 1 -->
   <div class="section-box">
-    <h2>1. Okamžitý audit v prehliadači (3 minúty, bez inštalácie)</h2>
-    <p>Najjednoduchší spôsob, ako odhaliť 80 % bežných konfiguračných chýb. Stačí kliknúť na odkazy nižšie – otvoria sa overené bezplatné nástroje priamo s vašou doménou.</p>
+    <h2>1. Orientačný audit cez externé nástroje tretích strán (3 minúty)</h2>
+    <p>Kliknutím na tlačidlá nižšie opustíte stránku Zacton a otvoríte <strong>externé bezplatné základné verzie nástrojov tretích strán</strong> s predvyplnenou doménou. Zadaná doména sa spracúva len lokálne vo vašom prehliadači na vytvorenie odkazu – Zacton ju nikam neukladá ani neodosiela.</p>
 
     <div class="tools-grid">
       <div class="tool-card">
         <div>
           <h4>A) MDN HTTP Observatory</h4>
-          <p>Skontroluje presmerovanie na HTTPS, cookies a bezpečnostné hlavičky. Dostanete prehľadnú školskú známku (A+ až F).</p>
+          <p>Externý nástroj (Mozilla). Skontroluje presmerovanie na HTTPS, cookies a bezpečnostné hlavičky (známka A+ až F).</p>
         </div>
-        <a class="tool-link" id="link-mdn" href="https://developer.mozilla.org/en-US/observatory/analyze?host=vasa-domena.sk" target="_blank" rel="noopener noreferrer">Spustiť MDN test</a>
+        <a class="tool-link" id="link-mdn" href="https://developer.mozilla.org/en-US/observatory/analyze?host=vasa-domena.sk" target="_blank" rel="noopener noreferrer">Otvoriť MDN test</a>
       </div>
 
       <div class="tool-card">
         <div>
           <h4>B) SecurityHeaders.com</h4>
-          <p>Overí, či váš web chráni návštevníkov pred podvrhnutými skriptami a vložením webu do cudzieho falošného rámu (clickjacking).</p>
+          <p>Externý nástroj. Overí prítomnosť základných bezpečnostných HTTP hlavičiek (HSTS, CSP, X-Frame-Options a pod.).</p>
         </div>
-        <a class="tool-link" id="link-headers" href="https://securityheaders.com/?q=https%3A%2F%2Fvasa-domena.sk&followRedirects=on" target="_blank" rel="noopener noreferrer">Skontrolovať hlavičky</a>
+        <a class="tool-link" id="link-headers" href="https://securityheaders.com/?q=https%3A%2F%2Fvasa-domena.sk&followRedirects=on" target="_blank" rel="noopener noreferrer">Otvoriť SecurityHeaders</a>
       </div>
 
       <div class="tool-card">
         <div>
           <h4>C) Qualys SSL Labs</h4>
-          <p>Hĺbková kontrola SSL/TLS certifikátu a šifrovania. Pri e-shope by mal byť výsledok minimálne <strong>A</strong> (test trvá cca 1–2 minúty).</p>
+          <p>Externý nástroj. Orientačná kontrola SSL/TLS certifikátu a šifrovania. Pri e-shope by mal byť výsledok minimálne <strong>A</strong>.</p>
         </div>
-        <a class="tool-link" id="link-ssl" href="https://www.ssllabs.com/ssltest/analyze.html?d=vasa-domena.sk" target="_blank" rel="noopener noreferrer">Otestovať SSL certifikát</a>
+        <a class="tool-link" id="link-ssl" href="https://www.ssllabs.com/ssltest/analyze.html?d=vasa-domena.sk" target="_blank" rel="noopener noreferrer">Otvoriť SSL Labs</a>
       </div>
 
       <div class="tool-card">
         <div>
           <h4>D) MXToolbox (Ochrana e-mailov)</h4>
-          <p>Overí SPF a DMARC záznamy domény. Ak chýbajú, podvodníci môžu posielať falošné faktúry v mene vášho e-shopu a vaše maily padajú do spamu.</p>
+          <p>Externý nástroj. Overí DMARC záznam domény, ktorý pomáha chrániť doručiteľnosť e-mailov a brániť ich zneužitiu.</p>
         </div>
-        <a class="tool-link" id="link-mx" href="https://mxtoolbox.com/SuperTool.aspx?action=dmarc%3avasa-domena.sk&run=toolpage" target="_blank" rel="noopener noreferrer">Skontrolovať DMARC</a>
+        <a class="tool-link" id="link-mx" href="https://mxtoolbox.com/SuperTool.aspx?action=dmarc%3avasa-domena.sk&run=toolpage" target="_blank" rel="noopener noreferrer">Otvoriť MXToolbox</a>
       </div>
     </div>
   </div>
 
   <!-- UROVEN 2 -->
   <div class="section-box">
-    <h2>2. Rýchly test zabudnutých a citlivých súborov (1 minúta)</h2>
-    <p>Automatizované boty denne skenujú weby a hľadajú zabudnuté zálohy databáz, heslá v súbore <code>.env</code> alebo otvorené súbory z vývoja. Tento skript overí, či niečo z toho na vašom webe nesvieti verejne.</p>
-    <p>Vyberte si svoj operačný systém, kliknite na <strong>Kopírovať</strong>, otvorte príkazový riadok (vo Windows hľadajte <em>PowerShell</em>, na Macu <em>Terminal</em>), vložte kód a stlačte Enter:</p>
+    <h2>2. Lokálny orientačný test citlivých súborov (1 minúta)</h2>
+    <p>Tento pasívny príkaz spúšťate priamo zo svojho počítača. Overí, či na doméne nie sú verejne dostupné bežné zabudnuté súbory (napr. <code>.env</code> alebo zálohy).</p>
+    <p>Vyberte si operačný systém, kliknite na <strong>Kopírovať</strong>, otvorte príkazový riadok (vo Windows <em>PowerShell</em>, na Macu <em>Terminal</em>), vložte kód a stlačte Enter:</p>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('ps', this)">Windows (PowerShell)</button>
@@ -345,18 +440,18 @@
       </div>
     </div>
 
-    <h3>Ako čítať výstup skriptu</h3>
+    <h3>Ako orientačne čítať výstup</h3>
     <ul>
-      <li><strong>HTTP 401, 403 alebo 404:</strong> V poriadku. Súbor neexistuje alebo je prístup zablokovaný.</li>
-      <li><strong>HTTP 200 s typom <code>text/html</code>:</strong> Zvyčajne v poriadku – váš web pri neexistujúcej adrese len zobrazí bežnú stránku (tzv. mäkká 404).</li>
-      <li><strong>HTTP 200 s typom <code>text/plain</code>, <code>application/octet-stream</code>, <code>application/zip</code> alebo <code>application/json</code> pri súboroch <code>/.env</code>, <code>/.git/config</code>, <code>/backup.zip</code>:</strong> <strong>Kritický problém.</strong> Súbor je verejne dostupný na stiahnutie – okamžite ho odstráňte alebo zablokujte na hostingu.</li>
+      <li><strong>HTTP 401, 403, 404 alebo ERR:</strong> Súbor neexistuje alebo je prístup blokovaný (očakávaný stav).</li>
+      <li><strong>HTTP 200 s typom <code>text/html</code>:</strong> Zvyčajne ide o bežnú chybovú/presmerovaciu stránku webu (tzv. mäkká 404).</li>
+      <li><strong>HTTP 200 s typom <code>text/plain</code>, <code>application/octet-stream</code>, <code>application/zip</code> alebo <code>application/json</code> pri súboroch <code>/.env</code>, <code>/.git/config</code>, <code>/backup.zip</code>:</strong> Signál, že súbor môže byť verejne stiahnuteľný – okamžite to overte so správcom hostingu.</li>
     </ul>
   </div>
 
   <!-- UROVEN 3 -->
   <div class="section-box">
-    <h2>3. 5-minútový manuálny checklist pre majiteľa webu / e-shopu</h2>
-    <p>Žiadny automatický skener nevidí vaše heslá ani vnútorné nastavenia administrácie. Prejdite si tieto body a odškrtnite splnené:</p>
+    <h2>3. Orientačný manuálny checklist pre majiteľa webu / e-shopu</h2>
+    <p>Zaškrtávacie políčka slúžia len ako vaša lokálna pomôcka (stav sa nikam neukladá ani neodosiela):</p>
 
     <ul class="checklist">
       <li>
@@ -369,7 +464,7 @@
       </li>
       <li>
         <input type="checkbox" id="chk3">
-        <label for="chk3"><strong>Aktualizovaný systém a doplnky:</strong> Ak používate WordPress/WooCommerce alebo vlastný CMS, jadro aj všetky pluginy sú aktuálne a nepoužívané doplnky sú úplne vymazané (nielen vypnuté).</label>
+        <label for="chk3"><strong>Aktualizovaný systém a doplnky:</strong> Ak používate WordPress/WooCommerce alebo vlastný CMS, jadro aj všetky pluginy sú aktuálne a nepoužívané doplnky sú úplne vymazané.</label>
       </li>
       <li>
         <input type="checkbox" id="chk4">
@@ -381,49 +476,62 @@
       </li>
       <li>
         <input type="checkbox" id="chk6">
-        <label for="chk6"><strong>HTTPS všade (bez výnimky):</strong> Zadanie <code>http://vasa-domena.sk</code> do prehliadača vás okamžite a automaticky presmeruje na <code>https://</code> bez varovania o nezabezpečenom pripojení.</label>
+        <label for="chk6"><strong>HTTPS všade:</strong> Zadanie <code>http://vasa-domena.sk</code> do prehliadača vás automaticky presmeruje na <code>https://</code> bez varovania o nezabezpečenom pripojení.</label>
       </li>
     </ul>
   </div>
 
   <!-- TABULKA RIESENI -->
   <div class="section-box">
-    <h2>4. Čo robiť, ak test nájde problém</h2>
+    <h2>4. Kto rieši prípadné nálezy</h2>
     <table>
       <thead>
         <tr>
           <th>Zistený problém</th>
-          <th>Riziko pre biznis</th>
-          <th>Kto to vie vyriešiť</th>
+          <th>Orientačné riziko</th>
+          <th>Kto to spravidla rieši</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td>Zlá známka v SSL Labs (horšia ako A) alebo nefunguje presmerovanie na HTTPS</td>
-          <td>Prehliadač varuje zákazníkov, že web je nebezpečný; strata dôvery a objednávok.</td>
+          <td>Zlá známka v SSL Labs (horšia ako A) alebo chýbajúce presmerovanie na HTTPS</td>
+          <td>Varovanie prehliadača pred nezabezpečeným pripojením, strata dôvery zákazníkov.</td>
           <td><strong>Webhosting</strong> alebo podpora e-shopovej platformy.</td>
         </tr>
         <tr>
           <td>Chýbajúce bezpečnostné hlavičky (známka D, E, F v MDN / SecurityHeaders)</td>
-          <td>Vyššie riziko podvrhnutia škodlivého kódu (napr. krádež údajov z formulárov).</td>
-          <td><strong>Tvorca webu / programátor</strong> (úprava <code>.htaccess</code>, Nginx alebo Cloudflare). Pri prenajatých e-shopoch (napr. Shoptet) to rieši prevádzkovateľ platformy.</td>
+          <td>Nižšia úroveň ochrany prehliadača pred podvrhnutým kódom.</td>
+          <td><strong>Tvorca webu / programátor</strong> (server, <code>.htaccess</code>, Cloudflare). Pri prenajatých platformách (napr. Webnode, Shoptet) to spravuje platforma.</td>
         </tr>
         <tr>
           <td>Chýbajúci SPF alebo DMARC v MXToolbox</td>
-          <td>Potvrdenia objednávok padajú do spamu; útočník môže rozosielať falošné e-maily z vašej domény.</td>
-          <td><strong>Správca DNS / domény</strong> (pridanie TXT záznamov za 5 minút).</td>
+          <td>Vyššie riziko padania objednávkových e-mailov do spamu alebo zneužitia domény.</td>
+          <td><strong>Správca DNS / domény</strong> (doplnenie TXT záznamov).</td>
         </tr>
         <tr>
           <td>Verejne dostupný súbor <code>/.env</code>, <code>/.git/config</code> alebo <code>backup.zip</code></td>
-          <td>Únik hesiel k databáze, platobným bránam a údajom zákazníkov.</td>
-          <td><strong>Okamžite vymazať alebo zablokovať</strong> na hostingu + <strong>zmeniť všetky heslá a API kľúče</strong>.</td>
+          <td>Možný únik prístupových údajov a konfigurácie.</td>
+          <td><strong>Okamžite kontaktovať správcu webu / hostingu</strong>, súbor odstrániť a zmeniť heslá.</td>
         </tr>
       </tbody>
     </table>
   </div>
 
+  <!-- OCHRANA SUKROMIA A EU -->
+  <div class="legal-box">
+    <h3>Ochrana súkromia, cookies a EÚ pravidlá (GDPR / ePrivacy)</h3>
+    <p>Táto stránka <strong>nepoužíva žiadne cookies</strong>, neobsahuje sledovacie ani analytické skripty tretích strán a neukladá žiadne vami zadané údaje. Názov domény, ktorý napíšete do poľa vyššie, sa spracúva výlučne lokálne vo vašom prehliadači (JavaScript) na zostavenie odkazov a textového príkazu. Po kliknutí na odkazy v kroku 1 prechádzate na externé weby tretích strán, ktoré sa riadia vlastnými zásadami ochrany osobných údajov a cookies.</p>
+  </div>
+
   <footer>
-    Univerzálny samokontrolný bezpečnostný návod pre majiteľov webov a e-shopov. Nevyžaduje inštaláciu externého softvéru.
+    <div>
+      Prevádzkovateľ pomôcky: <strong>Zacton</strong> (Peter Haratík, IČO: 46348832) &middot; Len na orientačné účely.
+    </div>
+    <div>
+      <a href="https://zacton.com/" target="_blank" rel="noopener noreferrer">zacton.com</a> &middot;
+      <a href="https://zacton.com/privacy.html" target="_blank" rel="noopener noreferrer">Ochrana súkromia</a> &middot;
+      <a href="https://zacton.com/terms.html" target="_blank" rel="noopener noreferrer">Podmienky používania</a>
+    </div>
   </footer>
 </div>
 
@@ -467,7 +575,7 @@ curl -s -L -I "$TARGET" | grep -iE "strict-transport-security|content-security-p
 
 printf "\\n=== 2. Kontrola citlivych a zabudnutych suborov ===\\n"
 PATHS=("/.env" "/.git/config" "/backup.zip" "/db.sql" "/phpinfo.php" "/wp-config.php.bak" "/xmlrpc.php" "/robots.txt")
-for path in "\${PATHS[@]}"; do
+for path in "${PATHS[@]}"; do
   RES=$(curl -s -o /dev/null -w "HTTP %{http_code} | Type: %{content_type} | Size: %{size_download}B" "$TARGET$path")
   echo "$path -> $RES"
 done`;
@@ -530,7 +638,6 @@ function fallbackCopy(text, onDone) {
   document.body.removeChild(area);
 }
 
-// Inicializacia pri nacitani
 applyDomain();
 </script>
 </body>
