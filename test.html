@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jednoduchý bezpečnostný test webu a e-shopu</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --warn-bg: #fef2f2;
+    --warn-border: #ef4444;
+    --warn-text: #991b1b;
+    --ok-bg: #f0fdf4;
+    --ok-border: #22c55e;
+    --ok-text: #166534;
+    --code-bg: #0f172a;
+    --code-text: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--card);
+    padding: 2.25rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 1.75rem;
+    margin-top: 0;
+    color: #0f172a;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.75rem;
+  }
+  h2 {
+    font-size: 1.28rem;
+    margin-top: 0;
+    color: #0f172a;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+    color: #1e293b;
+  }
+  p { margin: 0.65rem 0; }
+  .warning {
+    background-color: var(--warn-bg);
+    border-left: 4px solid var(--warn-border);
+    color: var(--warn-text);
+    padding: 0.9rem 1.2rem;
+    border-radius: 6px;
+    margin: 1.25rem 0;
+    font-size: 0.94rem;
+  }
+  .domain-bar {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .domain-bar label {
+    display: block;
+    font-weight: 600;
+    color: #1e3a8a;
+    margin-bottom: 0.5rem;
+  }
+  .domain-input-group {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .domain-input-group input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #0f172a;
+  }
+  .domain-input-group button {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .domain-input-group button:hover {
+    background: var(--accent-hover);
+  }
+  .domain-status {
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    color: #1e40af;
+  }
+  .section-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    background: #fcfcfd;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .tool-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tool-card h4 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1rem;
+    color: #0f172a;
+  }
+  .tool-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0 0 0.9rem 0;
+  }
+  .tool-link {
+    display: inline-block;
+    text-align: center;
+    background: #0f172a;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+  .tool-link:hover { background: #334155; }
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .tab-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    background: #f1f5f9;
+    color: #334155;
+    border-radius: 6px 6px 0 0;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .tab-btn.active {
+    background: var(--code-bg);
+    color: #ffffff;
+    border-color: var(--code-bg);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .code-wrapper {
+    position: relative;
+    margin: 0 0 1rem 0;
+  }
+  pre {
+    background-color: var(--code-bg);
+    color: var(--code-text);
+    padding: 1.25rem;
+    padding-right: 5.5rem;
+    border-radius: 0 8px 8px 8px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  p code, li code, td code {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+    font-size: 0.86em;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 5px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: #475569; }
+  .checklist {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0 0 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] {
+    margin-top: 0.3rem;
+    transform: scale(1.15);
+    cursor: pointer;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 0 0;
+    font-size: 0.91rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.65rem 0.8rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+  }
+  footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Jednoduchý bezpečnostný test pre váš web alebo e-shop</h1>
+  <p>Tento návod je určený pre majiteľov webov a e-shopov (Shoptet, WordPress/WooCommerce, Webnode, R-Shop aj weby na mieru). Za 10 minút si overíte základnú bezpečnosť svojej domény bez toho, aby ste museli byť programátor.</p>
+
+  <div class="warning">
+    <strong>Právne upozornenie:</strong> Testy spúšťajte <strong>výhradne na vlastnej doméne</strong>, ku ktorej máte oprávnenie. Všetky nižšie uvedené kontroly sú pasívne a bezpečné – nepoškodia dáta ani nezastavia prevádzku e-shopu.
+  </div>
+
+  <!-- ZADANIE DOMENY -->
+  <div class="domain-bar">
+    <label for="domain-input">Krok 0: Zadajte svoju doménu (bez https:// a bez lomky na konci)</label>
+    <div class="domain-input-group">
+      <input type="text" id="domain-input" placeholder="napr. mojeshop.sk" value="vasa-domena.sk">
+      <button type="button" onclick="applyDomain()">Pripraviť testy</button>
+    </div>
+    <div class="domain-status" id="domain-status">Aktuálne nastavená doména: <strong>vasa-domena.sk</strong></div>
+  </div>
+
+  <!-- UROVEN 1 -->
+  <div class="section-box">
+    <h2>1. Okamžitý audit v prehliadači (3 minúty, bez inštalácie)</h2>
+    <p>Najjednoduchší spôsob, ako odhaliť 80 % bežných konfiguračných chýb. Stačí kliknúť na odkazy nižšie – otvoria sa overené bezplatné nástroje priamo s vašou doménou.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div>
+          <h4>A) MDN HTTP Observatory</h4>
+          <p>Skontroluje presmerovanie na HTTPS, cookies a bezpečnostné hlavičky. Dostanete prehľadnú školskú známku (A+ až F).</p>
+        </div>
+        <a class="tool-link" id="link-mdn" href="https://developer.mozilla.org/en-US/observatory/analyze?host=vasa-domena.sk" target="_blank" rel="noopener noreferrer">Spustiť MDN test</a>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <h4>B) SecurityHeaders.com</h4>
+          <p>Overí, či váš web chráni návštevníkov pred podvrhnutými skriptami a vložením webu do cudzieho falošného rámu (clickjacking).</p>
+        </div>
+        <a class="tool-link" id="link-headers" href="https://securityheaders.com/?q=https%3A%2F%2Fvasa-domena.sk&followRedirects=on" target="_blank" rel="noopener noreferrer">Skontrolovať hlavičky</a>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <h4>C) Qualys SSL Labs</h4>
+          <p>Hĺbková kontrola SSL/TLS certifikátu a šifrovania. Pri e-shope by mal byť výsledok minimálne <strong>A</strong> (test trvá cca 1–2 minúty).</p>
+        </div>
+        <a class="tool-link" id="link-ssl" href="https://www.ssllabs.com/ssltest/analyze.html?d=vasa-domena.sk" target="_blank" rel="noopener noreferrer">Otestovať SSL certifikát</a>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <h4>D) MXToolbox (Ochrana e-mailov)</h4>
+          <p>Overí SPF a DMARC záznamy domény. Ak chýbajú, podvodníci môžu posielať falošné faktúry v mene vášho e-shopu a vaše maily padajú do spamu.</p>
+        </div>
+        <a class="tool-link" id="link-mx" href="https://mxtoolbox.com/SuperTool.aspx?action=dmarc%3avasa-domena.sk&run=toolpage" target="_blank" rel="noopener noreferrer">Skontrolovať DMARC</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- UROVEN 2 -->
+  <div class="section-box">
+    <h2>2. Rýchly test zabudnutých a citlivých súborov (1 minúta)</h2>
+    <p>Automatizované boty denne skenujú weby a hľadajú zabudnuté zálohy databáz, heslá v súbore <code>.env</code> alebo otvorené súbory z vývoja. Tento skript overí, či niečo z toho na vašom webe nesvieti verejne.</p>
+    <p>Vyberte si svoj operačný systém, kliknite na <strong>Kopírovať</strong>, otvorte príkazový riadok (vo Windows hľadajte <em>PowerShell</em>, na Macu <em>Terminal</em>), vložte kód a stlačte Enter:</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('ps', this)">Windows (PowerShell)</button>
+      <button class="tab-btn" onclick="switchTab('bash', this)">Mac / Linux (Bash)</button>
+    </div>
+
+    <div id="tab-ps" class="tab-panel active">
+      <div class="code-wrapper">
+        <button class="copy-btn" onclick="copyCode('code-ps', this)">Kopírovať</button>
+        <pre id="code-ps"></pre>
+      </div>
+    </div>
+
+    <div id="tab-bash" class="tab-panel">
+      <div class="code-wrapper">
+        <button class="copy-btn" onclick="copyCode('code-bash', this)">Kopírovať</button>
+        <pre id="code-bash"></pre>
+      </div>
+    </div>
+
+    <h3>Ako čítať výstup skriptu</h3>
+    <ul>
+      <li><strong>HTTP 401, 403 alebo 404:</strong> V poriadku. Súbor neexistuje alebo je prístup zablokovaný.</li>
+      <li><strong>HTTP 200 s typom <code>text/html</code>:</strong> Zvyčajne v poriadku – váš web pri neexistujúcej adrese len zobrazí bežnú stránku (tzv. mäkká 404).</li>
+      <li><strong>HTTP 200 s typom <code>text/plain</code>, <code>application/octet-stream</code>, <code>application/zip</code> alebo <code>application/json</code> pri súboroch <code>/.env</code>, <code>/.git/config</code>, <code>/backup.zip</code>:</strong> <strong>Kritický problém.</strong> Súbor je verejne dostupný na stiahnutie – okamžite ho odstráňte alebo zablokujte na hostingu.</li>
+    </ul>
+  </div>
+
+  <!-- UROVEN 3 -->
+  <div class="section-box">
+    <h2>3. 5-minútový manuálny checklist pre majiteľa webu / e-shopu</h2>
+    <p>Žiadny automatický skener nevidí vaše heslá ani vnútorné nastavenia administrácie. Prejdite si tieto body a odškrtnite splnené:</p>
+
+    <ul class="checklist">
+      <li>
+        <input type="checkbox" id="chk1">
+        <label for="chk1"><strong>Dvojfaktorové overenie (2FA) v administrácii:</strong> Prihlásenie do e-shopu, hostingu aj doménového registrátora vyžaduje okrem hesla aj kód z aplikácie alebo SMS.</label>
+      </li>
+      <li>
+        <input type="checkbox" id="chk2">
+        <label for="chk2"><strong>Zrušené prístupy tretích strán:</strong> Bývalí zamestnanci, freelanceri a staré agentúry už nemajú aktívne účty v administrácii, FTP, Google Analytics ani v správe domény.</label>
+      </li>
+      <li>
+        <input type="checkbox" id="chk3">
+        <label for="chk3"><strong>Aktualizovaný systém a doplnky:</strong> Ak používate WordPress/WooCommerce alebo vlastný CMS, jadro aj všetky pluginy sú aktuálne a nepoužívané doplnky sú úplne vymazané (nielen vypnuté).</label>
+      </li>
+      <li>
+        <input type="checkbox" id="chk4">
+        <label for="chk4"><strong>Ochrana formulárov proti spamu:</strong> Kontaktný formulár, registrácia a prihlásenie majú aktívnu ochranu proti botom (napr. Cloudflare Turnstile, reCAPTCHA alebo honeypot).</label>
+      </li>
+      <li>
+        <input type="checkbox" id="chk5">
+        <label for="chk5"><strong>Overené automatické zálohy:</strong> Viete, kde sa ukladajú denné zálohy webu a databázy, a máte overené, že z nich dokážete web reálne obnoviť.</label>
+      </li>
+      <li>
+        <input type="checkbox" id="chk6">
+        <label for="chk6"><strong>HTTPS všade (bez výnimky):</strong> Zadanie <code>http://vasa-domena.sk</code> do prehliadača vás okamžite a automaticky presmeruje na <code>https://</code> bez varovania o nezabezpečenom pripojení.</label>
+      </li>
+    </ul>
+  </div>
+
+  <!-- TABULKA RIESENI -->
+  <div class="section-box">
+    <h2>4. Čo robiť, ak test nájde problém</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Zistený problém</th>
+          <th>Riziko pre biznis</th>
+          <th>Kto to vie vyriešiť</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Zlá známka v SSL Labs (horšia ako A) alebo nefunguje presmerovanie na HTTPS</td>
+          <td>Prehliadač varuje zákazníkov, že web je nebezpečný; strata dôvery a objednávok.</td>
+          <td><strong>Webhosting</strong> alebo podpora e-shopovej platformy.</td>
+        </tr>
+        <tr>
+          <td>Chýbajúce bezpečnostné hlavičky (známka D, E, F v MDN / SecurityHeaders)</td>
+          <td>Vyššie riziko podvrhnutia škodlivého kódu (napr. krádež údajov z formulárov).</td>
+          <td><strong>Tvorca webu / programátor</strong> (úprava <code>.htaccess</code>, Nginx alebo Cloudflare). Pri prenajatých e-shopoch (napr. Shoptet) to rieši prevádzkovateľ platformy.</td>
+        </tr>
+        <tr>
+          <td>Chýbajúci SPF alebo DMARC v MXToolbox</td>
+          <td>Potvrdenia objednávok padajú do spamu; útočník môže rozosielať falošné e-maily z vašej domény.</td>
+          <td><strong>Správca DNS / domény</strong> (pridanie TXT záznamov za 5 minút).</td>
+        </tr>
+        <tr>
+          <td>Verejne dostupný súbor <code>/.env</code>, <code>/.git/config</code> alebo <code>backup.zip</code></td>
+          <td>Únik hesiel k databáze, platobným bránam a údajom zákazníkov.</td>
+          <td><strong>Okamžite vymazať alebo zablokovať</strong> na hostingu + <strong>zmeniť všetky heslá a API kľúče</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Univerzálny samokontrolný bezpečnostný návod pre majiteľov webov a e-shopov. Nevyžaduje inštaláciu externého softvéru.
+  </footer>
+</div>
+
+<script>
+function sanitizeDomain(raw) {
+  let d = (raw || "").trim().toLowerCase();
+  d = d.replace(/^https?:\/\//, "");
+  d = d.split("/")[0];
+  d = d.replace(/[^a-z0-9.-]/g, "");
+  return d || "vasa-domena.sk";
+}
+
+function buildPowerShellScript(domain) {
+  return `$domain = "https://${domain}"
+Write-Host "=== 1. Kontrola presmerovania a hlaviciek pre $domain ===" -ForegroundColor Cyan
+try {
+  $resp = Invoke-WebRequest -Uri $domain -Method Head -MaximumRedirection 5 -UseBasicParsing
+  foreach ($h in @("Strict-Transport-Security","Content-Security-Policy","X-Frame-Options","X-Content-Type-Options","Server","X-Powered-By")) {
+    if ($resp.Headers[$h]) { Write-Host "$h : $($resp.Headers[$h])" }
+  }
+} catch { Write-Host "Chyba spojenia: $($_.Exception.Message)" -ForegroundColor Red }
+
+Write-Host "\`n=== 2. Kontrola citlivych a zabudnutych suborov ===" -ForegroundColor Cyan
+$paths = @("/.env","/.git/config","/backup.zip","/db.sql","/phpinfo.php","/wp-config.php.bak","/xmlrpc.php","/robots.txt")
+foreach ($p in $paths) {
+  try {
+    $r = Invoke-WebRequest -Uri "$domain$p" -Method Get -MaximumRedirection 2 -UseBasicParsing -ErrorAction Stop
+    Write-Host "$p -> HTTP $($r.StatusCode) | Type: $($r.Headers['Content-Type']) | Size: $($r.RawContentLength)B" -ForegroundColor Yellow
+  } catch {
+    $code = $_.Exception.Response.StatusCode.value__
+    if (-not $code) { $code = "ERR" }
+    Write-Host "$p -> HTTP $code (OK / nedostupne)" -ForegroundColor Green
+  }
+}`;
+}
+
+function buildBashScript(domain) {
+  return `TARGET="https://${domain}"
+printf "=== 1. Kontrola hlaviciek pre %s ===\\n" "$TARGET"
+curl -s -L -I "$TARGET" | grep -iE "strict-transport-security|content-security-policy|x-frame-options|x-content-type-options|server:|x-powered-by"
+
+printf "\\n=== 2. Kontrola citlivych a zabudnutych suborov ===\\n"
+PATHS=("/.env" "/.git/config" "/backup.zip" "/db.sql" "/phpinfo.php" "/wp-config.php.bak" "/xmlrpc.php" "/robots.txt")
+for path in "\${PATHS[@]}"; do
+  RES=$(curl -s -o /dev/null -w "HTTP %{http_code} | Type: %{content_type} | Size: %{size_download}B" "$TARGET$path")
+  echo "$path -> $RES"
+done`;
+}
+
+function applyDomain() {
+  const input = document.getElementById("domain-input");
+  const domain = sanitizeDomain(input.value);
+  input.value = domain;
+
+  document.getElementById("domain-status").innerHTML = "Aktuálne nastavená doména: <strong>" + domain + "</strong>";
+  document.getElementById("link-mdn").href = "https://developer.mozilla.org/en-US/observatory/analyze?host=" + encodeURIComponent(domain);
+  document.getElementById("link-headers").href = "https://securityheaders.com/?q=" + encodeURIComponent("https://" + domain) + "&followRedirects=on";
+  document.getElementById("link-ssl").href = "https://www.ssllabs.com/ssltest/analyze.html?d=" + encodeURIComponent(domain);
+  document.getElementById("link-mx").href = "https://mxtoolbox.com/SuperTool.aspx?action=" + encodeURIComponent("dmarc:" + domain) + "&run=toolpage";
+
+  document.getElementById("code-ps").textContent = buildPowerShellScript(domain);
+  document.getElementById("code-bash").textContent = buildBashScript(domain);
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-" + id).classList.add("active");
+}
+
+function copyCode(elementId, btn) {
+  const text = document.getElementById(elementId).innerText;
+  const original = btn.innerText;
+
+  function showStatus(msg) {
+    btn.innerText = msg;
+    setTimeout(() => { btn.innerText = original; }, 1800);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => showStatus("Skopírované"))
+      .catch(() => fallbackCopy(text, showStatus));
+  } else {
+    fallbackCopy(text, showStatus);
+  }
+}
+
+function fallbackCopy(text, onDone) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  try {
+    const ok = document.execCommand("copy");
+    onDone(ok ? "Skopírované" : "Chyba kopírovania");
+  } catch (err) {
+    onDone("Chyba kopírovania");
+  }
+  document.body.removeChild(area);
+}
+
+// Inicializacia pri nacitani
+applyDomain();
+</script>
+</body>
+</html>
